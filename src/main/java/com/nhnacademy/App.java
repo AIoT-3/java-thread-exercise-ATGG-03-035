@@ -14,17 +14,24 @@ package com.nhnacademy;
 
 import com.nhnacademy.thread.AlertDaemon;
 import com.nhnacademy.thread.Counter;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 데몬 스레드와 일반 스레드를 활용한 애플리케이션 메인 클래스
  */
+@Slf4j
 public class App {
     public static void main(String[] args) {
         // TODO #5 - AlertDaemon 스레드 객체를 생성하고 start() 메서드를 호출하여 실행합니다.
-        AlertDaemon alertDaemon = null;
+        AlertDaemon alertDaemon = new AlertDaemon();
+        log.info("name: {}, state:{}", alertDaemon.getName(), alertDaemon.getState());
+
+        alertDaemon.start();
 
         Thread.currentThread().setName("my-thread");
         Counter counter = new Counter(10);
         counter.run();
+        log.info("name: {}, state:{}", alertDaemon.getName(), alertDaemon.getState());
+
     }
 }
