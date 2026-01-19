@@ -21,15 +21,20 @@ import java.util.Objects;
  */
 @Slf4j
 // TODO #1 CounterThread 클래스가 Thread 클래스를 상속하도록 수정합니다.
-public class CounterThread {
+public class CounterThread extends Thread{
     private final long countMaxSize;
 
     private long count;
 
     public CounterThread(String name, long countMaxSize) {
         // TODO #2 name이 null이거나 공백 문자열인 경우 IllegalArgumentException을 발생시킵니다.
-
+        if(name.isBlank()) {
+            throw new IllegalArgumentException("name은 Null이거나 공백일 수 없습니다.");
+        }
         // TODO #3 countMaxSize가 0 이하인 경우 IllegalArgumentException을 발생시킵니다.
+        if(countMaxSize <= 0) {
+            throw new IllegalArgumentException("countMaxsize는 0이상이어야 합니다.");
+        }
 
 
         this.setName(name);
@@ -49,7 +54,13 @@ public class CounterThread {
          */
 
         do {
-
+            try {
+                count++;
+                log.info("thread: {}, count: {}",Thread.currentThread().getName(), count );
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         } while (count < countMaxSize);
     }
 }
